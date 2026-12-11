@@ -1,0 +1,8 @@
+date,merchant,amount,type,category,subcategory,project,note,account
+2026-11-24,Amazon,29.99,expense,Shopping,Clothing,Wedding,Bridal shoes,Credit card
+2026-11-24,Uber,18.40,expense,Transport,Rideshare,Wedding,Venue visit,Credit card
+2026-11-21,Whole Foods,64.21,expense,Food,Groceries,,Weekly groceries,Credit card
+2026-11-20,Coffee Shop,6.95,expense,Food,Dining,,Latte,Credit card
+2026-11-25,Amazon,10.00,refund,Shopping,Clothing,Wedding,Returned accessory,Credit card
+2026-11-26,Savings transfer,250.00,transfer,Other,,,,Checking
+2026-11-28,Paycheck,5200.00,income,Other,,,,Checking
