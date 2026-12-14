@@ -14,10 +14,35 @@ Ledgerly is a native iPhone money journal. It follows the two approved scrapbook
 - Transaction types and categories can be added with **+**. A custom type is mapped to expense, income, refund, or transfer so totals remain meaningful. Balance types map to asset or liability. Account groups and account names are saved locally and appear as choices next time.
 - The Add tab now includes **Connect email** and **Amazon orders**. These screens do not claim an active account connection. They accept pasted order or receipt text and create an editable transaction suggestion. Gmail is the first planned provider; OAuth registration, explicit read-only consent, secure token handling, and a scheduled sync service are still needed for daily mailbox updates. The Amazon storefront choice is saved locally. Amazon's documented SP-API is for sellers and vendors, so consumer purchases would be recognized from authorized order emails instead of a direct Amazon buyer API.
 
+## Run on an iPhone simulator
+
+Ledgerly has an iOS Vision module, so it needs its own native build. Expo Go cannot run the document scanner. On a Mac with Xcode and an iPhone simulator installed, run these commands in Terminal from the repository root:
+
+```sh
+cd mobile
+npm ci
+npx expo run:ios --device
+```
+
+If CocoaPods is missing, install it with `brew install cocoapods`, then run `npx expo run:ios --device` again. Expo installed CocoaPods through Homebrew on this Mac after its Ruby installer failed.
+
+Choose the iPhone simulator in Expo's device list. The first run compiles and installs Ledgerly, then starts the Metro development server. Leave that Terminal window open while testing. If the project is already installed and you have changed only JavaScript or TypeScript, start Metro with:
+
+```sh
+cd mobile
+npx expo start
+```
+
+Press `i` in the Metro Terminal, or open Ledgerly on the booted simulator. Re-run `npx expo run:ios --device` after changing native modules or app configuration. Stop Metro with `Ctrl+C`.
+
+If the simulator stays on **Waiting on Data Migration** or reports **Data Migration Failed**, Xcode has not finished booting that simulator. Wait for it to finish or select another available iPhone simulator with `npx expo run:ios --device`; the app cannot launch until the simulator boots. On this Mac, the existing **Ledgerly QA iPhone** reported a migration failure on December 14, 2026, so its previous installation did not launch in this check. The iOS bundle and Metro server did start successfully from a fresh copy of the repository.
+
+If commands stall while the project is in a synced Documents folder, clone `https://github.com/sidgemPractice/Ledgerly.git` into a local folder outside iCloud Drive and run the same commands from its `mobile/` directory. This fresh-clone route was used for the checks below.
+
 ## Run checks
 
 ```sh
-npm install
+npm ci
 node --experimental-strip-types --test tests/core.test.mjs
 npx tsc --noEmit
 npx expo lint
