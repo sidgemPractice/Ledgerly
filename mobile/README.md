@@ -30,12 +30,24 @@ Choose the iPhone simulator in Expo's device list. The first run compiles and in
 
 ```sh
 cd mobile
-npx expo start
+npx expo start --dev-client
 ```
 
-Press `i` in the Metro Terminal, or open Ledgerly on the booted simulator. Re-run `npx expo run:ios --device` after changing native modules or app configuration. Stop Metro with `Ctrl+C`.
+Press `i` in the Metro Terminal, or open Ledgerly on the booted simulator. The `--dev-client` flag targets the installed native build, which includes Ledgerly's on-device OCR module; Expo Go cannot run that module. Re-run `npx expo run:ios --device` after changing native modules or app configuration. Stop Metro with `Ctrl+C`.
 
-If the simulator stays on **Waiting on Data Migration** or reports **Data Migration Failed**, Xcode has not finished booting that simulator. Wait for it to finish or select another available iPhone simulator with `npx expo run:ios --device`; the app cannot launch until the simulator boots. On this Mac, the existing **Ledgerly QA iPhone** reported a migration failure on December 14, 2026, so its previous installation did not launch in this check. The iOS bundle and Metro server did start successfully from a fresh copy of the repository.
+If the simulator stays on **Waiting on Data Migration** or reports **Data Migration Failed**, Xcode has not finished booting that simulator. Wait for it to finish or select another available iPhone simulator with `npx expo run:ios --device`; the app cannot launch until the simulator boots. On this Mac, a fresh simulator booted and ran a previously compiled Ledgerly build after the stalled simulator service was restarted. The current source passed the JavaScript bundle checks, but a fresh native build has not yet finished.
+
+## Run privately on a physical iPhone
+
+You can install a development build directly from this Mac without publishing to the App Store or paying for the Apple Developer Program. In Xcode, open **Settings > Accounts** and add your Apple Account. Connect and unlock your iPhone with a cable, accept **Trust This Computer**, then turn on **Settings > Privacy & Security > Developer Mode** on the iPhone. From a local copy of this repository outside a synced cloud folder, run:
+
+```sh
+cd mobile
+npm ci
+npx expo run:ios --device
+```
+
+Choose your connected iPhone. If Xcode asks for a signing team, select your **Personal Team** under **Signing & Capabilities** in the generated `ios/Ledgerly.xcworkspace`, then run the command again. Keep the Mac and iPhone on the same network with Metro running while using this development build. A free Personal Team's provisioning expires after seven days, so reinstall from the Mac when it expires. A paid Apple Developer Program membership can distribute private TestFlight builds without publicly releasing the app.
 
 If commands stall while the project is in a synced Documents folder, clone `https://github.com/sidgemPractice/Ledgerly.git` into a local folder outside iCloud Drive and run the same commands from its `mobile/` directory. This fresh-clone route was used for the checks below.
 
